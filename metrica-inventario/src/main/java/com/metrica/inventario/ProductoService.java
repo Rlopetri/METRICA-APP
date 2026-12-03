@@ -1,4 +1,3 @@
-
 package com.metrica.inventario;
 
 import org.springframework.stereotype.Service;
@@ -31,5 +30,23 @@ public class ProductoService {
         return productoRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "Producto no encontrado"));
+    }
+
+    public Producto actualizarProducto(Long id, Producto producto) {
+
+        Producto productoExistente = buscarProducto(id);
+
+        if (productoRepository.existsByCodigoAndIdNot(
+                producto.getCodigo(), id)) {
+
+            throw new IllegalArgumentException(
+                    "Ya existe otro producto con ese código");
+        }
+
+        productoExistente.setCodigo(producto.getCodigo());
+        productoExistente.setNombre(producto.getNombre());
+        productoExistente.setCategoria(producto.getCategoria());
+
+        return productoRepository.save(productoExistente);
     }
 }
