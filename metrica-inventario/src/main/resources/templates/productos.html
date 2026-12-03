@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MÉTRICA APP | Productos e Inventario</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #14283f;
+            color: white;
+            padding: 22px 35px;
+            border-bottom: 5px solid #f59e0b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            letter-spacing: 3px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 13px;
+        }
+
+        .contenedor {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 25px;
+        }
+
+        .titulo {
+            background: linear-gradient(120deg, #14283f, #31536e);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .titulo h2 {
+            margin-top: 0;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-top: 4px solid #f59e0b;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        .formulario {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #f59e0b;
+        }
+
+        .boton {
+            display: inline-block;
+            background: #f59e0b;
+            color: #14283f;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background: #d97706;
+        }
+
+        .acciones {
+            margin-top: 22px;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #14283f;
+            color: white;
+            text-align: left;
+            padding: 15px;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .cantidad {
+            background: #e2e8f0;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .mensaje {
+            background: #dcfce7;
+            color: #166534;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .vacio {
+            text-align: center;
+            color: #64748b;
+            padding: 25px;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 25px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>MÉTRICA APP</h1>
+        <p>MÉTRICA Soluciones Constructivas</p>
+    </div>
+
+    <a class="boton" th:href="@{/}">
+        Volver al inicio
+    </a>
+</header>
+
+<main class="contenedor">
+
+    <section class="titulo">
+        <h2>Gestión de productos e inventario</h2>
+
+        <p>
+            Registro, clasificación y consulta de materiales,
+            herramientas, equipos y mobiliario.
+        </p>
+    </section>
+
+    <div class="mensaje"
+         th:if="${mensaje != null}"
+         th:text="${mensaje}">
+    </div>
+
+    <div class="error"
+         th:if="${error != null}"
+         th:text="${error}">
+    </div>
+
+    <section class="tarjeta">
+
+        <h2>Registrar nuevo producto</h2>
+
+        <form th:action="@{/productos/guardar}" method="post">
+
+            <div class="formulario">
+
+                <div>
+                    <label for="codigo">Código del producto</label>
+                    <input type="text"
+                           id="codigo"
+                           name="codigo"
+                           placeholder="Ej. MAT-001"
+                           maxlength="50"
+                           required>
+                </div>
+
+                <div>
+                    <label for="nombre">Nombre del producto</label>
+                    <input type="text"
+                           id="nombre"
+                           name="nombre"
+                           placeholder="Ej. Cemento gris"
+                           maxlength="150"
+                           required>
+                </div>
+
+                <div>
+                    <label for="categoria">Categoría</label>
+
+                    <select id="categoria"
+                            name="categoria"
+                            required>
+
+                        <option value="">Seleccionar categoría</option>
+                        <option value="Materiales">Materiales</option>
+                        <option value="Herramientas">Herramientas</option>
+                        <option value="Equipos">Equipos</option>
+                        <option value="Mobiliario">Mobiliario</option>
+                        <option value="Otros">Otros</option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <label for="cantidad">Cantidad inicial</label>
+
+                    <input type="number"
+                           id="cantidad"
+                           name="cantidad"
+                           min="0"
+                           max="2147483647"
+                           value="0"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="acciones">
+                <button class="boton" type="submit">
+                    Registrar producto
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <section class="tarjeta">
+
+        <h2>Inventario de productos registrados</h2>
+
+        <p>
+            Total de productos:
+            <strong th:text="${#lists.size(productos)}">0</strong>
+        </p>
+
+        <div class="tabla-contenedor">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre del producto</th>
+                    <th>Categoría</th>
+                    <th>Existencias</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="producto : ${productos}">
+
+                    <td th:text="${producto.codigo}"></td>
+
+                    <td th:text="${producto.nombre}"></td>
+
+                    <td th:text="${producto.categoria}"></td>
+
+                    <td>
+                            <span class="cantidad"
+                                  th:text="${producto.cantidad}">
+                            </span>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(productos)}">
+                    <td colspan="4" class="vacio">
+                        No existen productos registrados.
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    MÉTRICA APP | Sistema de Gestión y Control de Inventarios
+    | 2026
+</footer>
+
+</body>
+</html>
