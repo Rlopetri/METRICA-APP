@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MÉTRICA APP | Control de Inventarios</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #14283f;
+            color: white;
+            padding: 22px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 5px solid #f59e0b;
+        }
+
+        .marca h1 {
+            font-size: 30px;
+            letter-spacing: 3px;
+        }
+
+        .marca p {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-top: 5px;
+        }
+
+        .logout {
+            background: #f59e0b;
+            color: #14283f;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout:hover {
+            background: #fbbf24;
+        }
+
+        .contenedor {
+            display: flex;
+            min-height: calc(100vh - 145px);
+        }
+
+        aside {
+            width: 245px;
+            background: #1e344d;
+            color: white;
+            padding: 25px 15px;
+            flex-shrink: 0;
+        }
+
+        aside h3 {
+            color: #94a3b8;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin: 10px 15px 20px;
+        }
+
+        aside a {
+            display: block;
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 14px 15px;
+            margin-bottom: 5px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        aside a:hover,
+        aside a.activo {
+            background: #334e68;
+            border-left: 4px solid #f59e0b;
+        }
+
+        main {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .bienvenida {
+            background: linear-gradient(120deg, #14283f, #345674);
+            color: white;
+            padding: 35px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .bienvenida h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .bienvenida p {
+            color: #dbeafe;
+            line-height: 1.7;
+        }
+
+        .titulo-seccion {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .modulos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 4px solid #f59e0b;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+            transition: transform 0.2s;
+            scroll-margin-top: 20px;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-4px);
+        }
+
+        .icono {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .tarjeta h3 {
+            font-size: 18px;
+            color: #14283f;
+            margin-bottom: 12px;
+        }
+
+        .tarjeta p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+            min-height: 65px;
+        }
+
+        .estado {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 7px 12px;
+            background: #e2e8f0;
+            color: #475569;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #14283f;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .contenedor {
+                flex-direction: column;
+            }
+
+            aside {
+                width: 100%;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            .bienvenida {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="marca">
+        <h1>MÉTRICA APP</h1>
+        <p>MÉTRICA Soluciones Constructivas</p>
+    </div>
+
+    <form th:action="@{/logout}" method="post">
+        <button class="logout" type="submit">
+            Cerrar sesión
+        </button>
+    </form>
+</header>
+
+<div class="contenedor">
+
+    <aside>
+        <h3>MENÚ PRINCIPAL</h3>
+
+        <a th:href="@{/}" class="activo">Inicio</a>
+        <a th:href="@{/productos}">Productos y categorías</a>
+        <a href="#inventario">Consulta de inventario</a>
+        <a href="#entradas">Entradas de almacén</a>
+        <a href="#salidas">Salidas de almacén</a>
+        <a href="#movimientos">Historial de movimientos</a>
+        <a href="#usuarios">Usuarios y roles</a>
+        <a href="#reportes">Reportes</a>
+        <a href="#alertas">Alertas de inventario</a>
+    </aside>
+
+    <main>
+
+        <section class="bienvenida">
+            <h2>Bienvenido a MÉTRICA APP</h2>
+
+            <p>
+                Sistema web de gestión y control de inventarios
+                desarrollado para MÉTRICA Soluciones Constructivas.
+            </p>
+
+            <p>
+                Centraliza la administración de materiales,
+                herramientas, equipos y mobiliario, fortaleciendo
+                el control y la trazabilidad de los recursos.
+            </p>
+        </section>
+
+        <h2 class="titulo-seccion">Módulos del sistema</h2>
+
+        <div class="modulos">
+
+            <section class="tarjeta" id="productos">
+                <div class="icono">📦</div>
+                <h3>Productos y categorías</h3>
+                <p>
+                    Registro, clasificación y actualización de
+                    materiales, herramientas, equipos y mobiliario.
+                </p>
+                <span class="estado">En desarrollo</span>
+            </section>
+
+            <section class="tarjeta" id="inventario">
+                <div class="icono">📋</div>
+                <h3>Consulta de inventario</h3>
+                <p>
+                    Consulta de productos registrados y
+                    existencias disponibles en almacén.
+                </p>
+                <span class="estado">En desarrollo</span>
+            </section>
+
+            <section class="tarjeta" id="entradas">
+                <div class="icono">📥</div>
+                <h3>Entradas de almacén</h3>
+                <p>
+                    Registro de ingresos de productos y
+                    actualización de existencias.
+                </p>
+                <span class="estado">En desarrollo</span>
+            </section>
+
+            <section class="tarjeta" id="salidas">
+                <div class="icono">📤</div>
+                <h3>Salidas de almacén</h3>
+                <p>
+                    Control de salidas, cantidades entregadas
+                    y responsables de los movimientos.
+                </p>
+                <span class="estado">En desarrollo</span>
+            </section>
+
+            <section class="tarjeta" id="movimientos">
+                <div class="icono">🕒</div>
+                <h3>Historial de movimientos</h3>
+                <p>
+                    Seguimiento de entradas y salidas,
+                    incluyendo fechas y responsables.
+                </p>
+                <span class="estado">En desarrollo</span>
+            </section>
+
+            <section class="tarjeta" id="usuarios">
+                <div class="icono">👥</div>
+                <h3>Usuarios y roles</h3>
+                <p>
+                    Administración de usuarios, permisos
+                    y responsabilidades dentro del sistema.
+                </p>
+                <span class="estado">En desarrollo</span>
+            </section>
+
+            <section class="tarjeta" id="reportes">
+                <div class="icono">📊</div>
+                <h3>Reportes de inventario</h3>
+                <p>
+                    Generación de reportes para el análisis
+                    y control de los recursos disponibles.
+                </p>
+                <span class="estado">En desarrollo</span>
+            </section>
+
+            <section class="tarjeta" id="alertas">
+                <div class="icono">⚠️</div>
+                <h3>Alertas de inventario</h3>
+                <p>
+                    Identificación de productos con existencias
+                    inferiores al mínimo establecido.
+                </p>
+                <span class="estado">En desarrollo</span>
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<footer>
+    <p>
+        © 2026 MÉTRICA APP |
+        MÉTRICA Soluciones Constructivas
+    </p>
+    <p>
+        Sistema de Gestión y Control de Inventarios
+    </p>
+</footer>
+
+</body>
+</html>
