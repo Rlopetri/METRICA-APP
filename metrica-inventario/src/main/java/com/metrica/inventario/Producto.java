@@ -1,10 +1,19 @@
 package com.metrica.inventario;
 
 import javax.persistence.*;
+import java.util.Set;
 
 @Entity
 @Table(name = "productos")
 public class Producto {
+
+    private static final Set<String> CATEGORIAS_PERMITIDAS = Set.of(
+            "Materiales",
+            "Herramientas",
+            "Equipos",
+            "Mobiliario",
+            "Otros"
+    );
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -67,10 +76,19 @@ public class Producto {
     }
 
     public void setCategoria(String categoria) {
+
         if (categoria == null || categoria.isBlank()) {
             throw new IllegalArgumentException(
                     "La categoría es obligatoria");
         }
+
+        categoria = categoria.trim();
+
+        if (!CATEGORIAS_PERMITIDAS.contains(categoria)) {
+            throw new IllegalArgumentException(
+                    "La categoría seleccionada no es válida");
+        }
+
         this.categoria = categoria;
     }
 
