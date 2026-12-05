@@ -16,6 +16,19 @@ public class ProductoService {
         return productoRepository.findAll();
     }
 
+    public List<Producto> buscarProductos(
+            String busqueda, String categoria) {
+
+        String textoBusqueda = busqueda == null
+                ? "" : busqueda.trim();
+
+        String filtroCategoria = categoria == null
+                ? "" : categoria.trim();
+
+        return productoRepository.buscarProductos(
+                textoBusqueda, filtroCategoria);
+    }
+
     public Producto guardarProducto(Producto producto) {
 
         if (productoRepository.existsByCodigo(producto.getCodigo())) {

@@ -220,11 +220,64 @@
             padding: 25px;
         }
 
+        .panel-filtros {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .panel-filtros h3 {
+            margin-top: 0;
+            color: #14283f;
+        }
+
+        .formulario-filtros {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            align-items: end;
+        }
+
+        .acciones-filtros {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .resultados {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            color: #14283f;
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
         footer {
             text-align: center;
             color: #64748b;
             padding: 25px;
             font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .contenedor {
+                padding: 0 15px;
+            }
+
+            .tarjeta {
+                padding: 18px;
+            }
         }
     </style>
 </head>
@@ -276,6 +329,7 @@
 
                 <div>
                     <label for="codigo">Código del producto</label>
+
                     <input type="text"
                            id="codigo"
                            name="codigo"
@@ -286,6 +340,7 @@
 
                 <div>
                     <label for="nombre">Nombre del producto</label>
+
                     <input type="text"
                            id="nombre"
                            name="nombre"
@@ -326,9 +381,11 @@
             </div>
 
             <div class="acciones">
+
                 <button class="boton" type="submit">
                     Registrar producto
                 </button>
+
             </div>
 
         </form>
@@ -445,10 +502,103 @@
 
         <h2>Inventario de productos registrados</h2>
 
-        <p>
-            Total de productos:
-            <strong th:text="${#lists.size(productos)}">0</strong>
-        </p>
+        <!-- BUSQUEDA Y FILTRADO RF-09 -->
+
+        <div class="panel-filtros"
+             th:if="${productoEditar == null}">
+
+            <h3>Búsqueda y filtrado de inventario</h3>
+
+            <form th:action="@{/productos}" method="get">
+
+                <div class="formulario-filtros">
+
+                    <div>
+                        <label for="busqueda">
+                            Buscar por código o nombre
+                        </label>
+
+                        <input type="text"
+                               id="busqueda"
+                               name="busqueda"
+                               th:value="${busqueda}"
+                               placeholder="Ej. MAT-001 o Cemento"
+                               maxlength="150">
+                    </div>
+
+                    <div>
+                        <label for="categoriaFiltro">
+                            Filtrar por categoría
+                        </label>
+
+                        <select id="categoriaFiltro"
+                                name="categoria">
+
+                            <option value=""
+                                    th:selected="${categoriaSeleccionada == ''}">
+                                Todas las categorías
+                            </option>
+
+                            <option value="Materiales"
+                                    th:selected="${categoriaSeleccionada == 'Materiales'}">
+                                Materiales
+                            </option>
+
+                            <option value="Herramientas"
+                                    th:selected="${categoriaSeleccionada == 'Herramientas'}">
+                                Herramientas
+                            </option>
+
+                            <option value="Equipos"
+                                    th:selected="${categoriaSeleccionada == 'Equipos'}">
+                                Equipos
+                            </option>
+
+                            <option value="Mobiliario"
+                                    th:selected="${categoriaSeleccionada == 'Mobiliario'}">
+                                Mobiliario
+                            </option>
+
+                            <option value="Otros"
+                                    th:selected="${categoriaSeleccionada == 'Otros'}">
+                                Otros
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="acciones-filtros">
+
+                        <button class="boton" type="submit">
+                            Buscar
+                        </button>
+
+                        <a class="boton boton-cancelar"
+                           th:href="@{/productos}">
+                            Limpiar filtros
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- CONTADOR DE RESULTADOS -->
+
+        <div class="resultados">
+
+            Productos encontrados:
+
+            <strong th:text="${#lists.size(productos)}">
+                0
+            </strong>
+
+        </div>
+
+        <!-- LISTADO DE PRODUCTOS -->
 
         <div class="tabla-contenedor">
 
@@ -490,9 +640,21 @@
                 </tr>
 
                 <tr th:if="${#lists.isEmpty(productos)}">
+
                     <td colspan="5" class="vacio">
-                        No existen productos registrados.
+
+                        <span th:if="${busqueda == '' and categoriaSeleccionada == ''}">
+                            No existen productos registrados.
+                        </span>
+
+                        <span th:unless="${busqueda == '' and categoriaSeleccionada == ''}">
+                            No se encontraron productos que coincidan
+                            con los criterios de búsqueda.
+                            Intenta con otros datos o limpia los filtros.
+                        </span>
+
                     </td>
+
                 </tr>
 
                 </tbody>

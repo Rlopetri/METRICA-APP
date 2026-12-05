@@ -16,10 +16,16 @@ public class ProductoController {
     }
 
     @GetMapping
-    public String listarProductos(Model model) {
+    public String listarProductos(
+            @RequestParam(value = "busqueda", defaultValue = "") String busqueda,
+            @RequestParam(value = "categoria", defaultValue = "") String categoria,
+            Model model) {
 
         model.addAttribute("productos",
-                productoService.listarProductos());
+                productoService.buscarProductos(busqueda, categoria));
+
+        model.addAttribute("busqueda", busqueda);
+        model.addAttribute("categoriaSeleccionada", categoria);
 
         return "productos";
     }
@@ -64,6 +70,9 @@ public class ProductoController {
 
             model.addAttribute("productos",
                     productoService.listarProductos());
+
+            model.addAttribute("busqueda", "");
+            model.addAttribute("categoriaSeleccionada", "");
 
             return "productos";
 
