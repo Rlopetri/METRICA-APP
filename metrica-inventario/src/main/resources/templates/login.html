@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de sesión | MÉTRICA APP</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eff2f7;
+            color: #15263b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #15263b;
+            color: white;
+            padding: 24px 35px;
+            border-bottom: 4px solid #f5a000;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            margin: 7px 0 0;
+            font-size: 13px;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 38px;
+            border-radius: 14px;
+            border-top: 4px solid #f5a000;
+            box-shadow: 0 8px 30px rgba(21, 38, 59, 0.12);
+        }
+
+        .security-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: #15263b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 0 0 12px;
+            font-size: 26px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            background: #ffffff;
+        }
+
+        input:focus {
+            outline: 2px solid #f5a000;
+            border-color: #f5a000;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #f5a000;
+            color: #15263b;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #df9000;
+        }
+
+        .alert {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            color: #991b1b;
+            border-left: 4px solid #dc2626;
+        }
+
+        .alert-success {
+            background: #ecfdf5;
+            color: #166534;
+            border-left: 4px solid #16a34a;
+        }
+
+        .access-note {
+            margin-top: 24px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>MÉTRICA APP</h1>
+    <p>MÉTRICA Soluciones Constructivas</p>
+</header>
+
+<main>
+    <section class="login-card">
+
+        <div class="security-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24"
+                 fill="none" stroke="white" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+                <rect x="4" y="10" width="16" height="12" rx="2"/>
+                <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+                <path d="M12 15v3"/>
+            </svg>
+        </div>
+
+        <h2>Inicio de sesión</h2>
+
+        <p class="subtitle">
+            Sistema de gestión y control de inventario.
+            <br>
+            Ingresa tus credenciales para continuar.
+        </p>
+
+        <div th:if="${param.error}"
+             class="alert alert-error" role="alert">
+            Usuario o contraseña incorrectos.
+            Verifica tus credenciales e inténtalo nuevamente.
+        </div>
+
+        <div th:if="${param.logout}"
+             class="alert alert-success" role="status">
+            La sesión se cerró correctamente.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="form-group">
+                <label for="username">Nombre de usuario</label>
+
+                <input type="text"
+                       id="username"
+                       name="username"
+                       placeholder="Ingrese su usuario"
+                       autocomplete="username"
+                       required
+                       autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Ingrese su contraseña"
+                       autocomplete="current-password"
+                       required>
+            </div>
+
+            <button type="submit">
+                Iniciar sesión
+            </button>
+
+        </form>
+
+        <div class="access-note">
+            Acceso exclusivo para personal autorizado.
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    © 2026 MÉTRICA Soluciones Constructivas |
+    Sistema de Gestión y Control de Inventario
+</footer>
+
+</body>
+</html>
